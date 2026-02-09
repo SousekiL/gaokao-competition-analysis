@@ -1,0 +1,44 @@
+# R specific files
+.Rproj.user/
+.RData
+.Rhistory
+.Rapp.history
+*.Rproj.user
+Rplots.pdf
+
+# R Markdown
+*_cache/
+*_files/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+*.egg-info/
+
+# IDE
+.vscode/
+.idea/
+.fleet/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Large data files (uncomment specific extensions if needed)
+# *.csv
+# *.xls
+# *.xlsx
+
+# Output files
+# Uncomment if you don't want to track large output images
+# *.png
+# *.jpg
+# *.gif
+# *.pdf
