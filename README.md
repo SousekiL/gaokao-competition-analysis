@@ -1,19 +1,87 @@
-## 高考志愿填报趋势大揭秘——以山东省为例
-## College Entrance Exam Major Selection: A Case Study of Shandong Province
+# Gaokao Admission Analysis (Version 2)
 
-**Abstract**
+Enhanced analysis of Chinese National College Entrance Examination (Gaokao) admission data with improved data processing pipeline and interactive visualizations.
 
-The article analyzes changes in college application preferences among high school graduates in Shandong Province from 2020 to 2023. Shandong Province was chosen because of its large number of test-takers and the standardized data format available from the local education examination authority.
+## Overview
 
-The analysis involved standardizing the admission scores of different majors within the same university on a scale of 1-100. The article then categorized the admission scores into high, medium-high, medium-low, and low segments to compare the popularity of various majors over the years.
+Version 2 introduces:
+- Streamlined ETL (Extract, Transform, Load) pipeline
+- Quarto-based reproducible reports
+- Enhanced data cleaning procedures
+- Improved visualization capabilities
 
-**Conclusions**
+## Project Structure
 
-1.	Popular majors for lower-ranking students remained relatively stable, while those for higher-ranking students changed significantly.
-2.	From 2020 to 2023, the popularity of lesser-known language majors decreased, while computer science, software engineering, and electronic information majors increased in popularity.
-3.	Top universities showed stable changes in major popularity, while mid-tier universities experienced significant shifts.
-4.	Many majors at Xiamen University saw a significant rise in popularity, while majors at Central South University and Beijing Foreign Studies University showed a notable decline.
+```
+gaokao-admission-analysis-v2/
+├── data/           # Raw and processed admission data
+├── main/           # Analysis scripts
+│   ├── main.qmd                 # Main Quarto analysis document
+│   └── etl.R                    # ETL pipeline
+├── figure/         # Generated figures
+├── plot/           # Static plots
+└── README_files/   # Supporting files for README
+```
 
-![](figure/unnamed-chunk-6-1.png)
+## Features
 
-![](figure/unnamed-chunk-8-1.png)
+- **ETL Pipeline**: Automated data extraction and transformation from Excel files
+- **Quarto Reports**: Reproducible analysis documents with embedded R code
+- **Interactive Analysis**: Dynamic visualizations and statistical summaries
+- **Multi-year Comparison**: Trend analysis across admission years
+
+## Requirements
+
+- R (>= 4.0)
+- Quarto (>= 1.3)
+- Required R packages:
+  - `tidyverse`
+  - `readxl`
+  - `ggplot2`
+  - `knitr`
+
+## Installation
+
+```r
+# Install required packages
+install.packages(c("tidyverse", "readxl", "ggplot2", "knitr"))
+```
+
+## Usage
+
+### Running the Analysis
+
+```r
+# Load ETL functions
+source("main/etl.R")
+
+# Render Quarto report
+quarto render main/main.qmd
+```
+
+### Generating Visualizations
+
+The analysis automatically generates:
+- Admission score distributions
+- Major popularity trends
+- University competitiveness rankings
+- Year-over-year comparisons
+
+## Output
+
+- HTML report with embedded visualizations
+- Static plots in `plot/` directory
+- Processed data files
+
+## Author
+
+**Liu, Felix**
+Email: wfliu127@gmail.com
+
+## License
+
+MIT License
+
+---
+
+*Last updated: 2026-02-09*
