@@ -1,0 +1,5 @@
+province,category,undergrad_line_score,source,above_undergrad_count,source_quality,original_undergrad_line_score,score_scale_to_750,unusable_reason
+西藏,物理类,266.0,西藏自治区教育考试院,,,266.0,1.0,一分一段表缺少同省同类别
+西藏,物理类,305.0,西藏自治区教育考试院,,,305.0,1.0,一分一段表缺少同省同类别
+西藏,历史类,304.0,西藏自治区教育考试院,,,304.0,1.0,一分一段表缺少同省同类别
+西藏,历史类,315.0,西藏自治区教育考试院,,,315.0,1.0,一分一段表缺少同省同类别

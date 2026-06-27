@@ -1,0 +1,6 @@
+node_modules/
+.DS_Store
+*.log
+video/out/*.webm
+video/out/*.mov
+video/out/*.avi

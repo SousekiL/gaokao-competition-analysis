@@ -1,0 +1,20 @@
+{
+  "name": "gaokao-rollness-video",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "data": "python3 scripts/build-video-data.py",
+    "start": "remotion studio",
+    "render": "remotion render RollnessVideo out/gaokao-rollness-mobile.mp4 --codec=h264 --pixel-format=yuv420p",
+    "still": "remotion still RollnessVideo 90 out/frame-90.png"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.340",
+    "@remotion/media-utils": "^4.0.340",
+    "remotion": "^4.0.340",
+    "typescript": "^5.8.3",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {}
+}
