@@ -41,6 +41,22 @@ def main() -> None:
     dim = read_csv("dimension_metrics_undergrad_only.csv")
     beta = read_csv("beta_undergrad_only_metrics.csv")
 
+    def map_values(category: str) -> dict[str, float | None]:
+        out: dict[str, float | None] = {}
+        for r in dim:
+            if r["category"] != category:
+                continue
+            out[r["province"]] = clean_float(num(r, "top100_avg_per_mille_passed_per_point"), 2)
+        for r in dim:
+            if r["category"] != "普通类":
+                continue
+            val = clean_float(num(r, "top100_avg_per_mille_passed_per_point"), 2)
+            out.setdefault(r["province"], val)
+        return out
+
+    map_history = map_values("历史类")
+    map_physics = map_values("物理类")
+
     point = [r for r in point if str(r.get("include_in_main", "")).lower() == "true"]
     province = [r for r in province if math.isfinite(num(r, "top25_influence_per_mille"))]
 
@@ -165,6 +181,8 @@ def main() -> None:
         "rateRows": rate_rows,
         "bubble": bubble,
         "curves": curves,
+        "mapHistory": map_history,
+        "mapPhysics": map_physics,
         "tiers": [
             {"name": "高压窄口型", "items": ["江苏", "安徽", "云南", "河北", "江西", "山东", "河南"]},
             {"name": "高压宽口型", "items": ["上海", "天津", "广东", "四川", "重庆", "福建", "宁夏", "湖北"]},
